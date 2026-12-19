@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   build:
+    name: Build and Push Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -32,4 +33,38 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}:latest
+          tags: |
+            ghcr.io/bhavusri005/cloud4green:latest
+            ghcr.io/bhavusri005/cloud4green:${{ github.sha }}
+
+  deploy:
+    name: Deploy to Kubernetes
+    needs: build
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Verify Kubernetes connection
+        run: |
+          kubectl config current-context
+          kubectl get nodes
+
+      - name: Configure rolling update
+        run: |
+          kubectl patch deployment cloud4green \
+            -n default \
+            --type=strategic \
+            -p '{"spec":{"strategy":{"type":"RollingUpdate","rollingUpdate":{"maxSurge":1,"maxUnavailable":0}}}}'
+
+      - name: Deploy new Docker image
+        run: |
+          kubectl set image deployment/cloud4green \
+            cloud4green=ghcr.io/bhavusri005/cloud4green:${{ github.sha }} \
+            -n default
+
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/cloud4green \
+            -n default \
+            --timeout=180s
+
+          kubectl get pods -n default -o wide
