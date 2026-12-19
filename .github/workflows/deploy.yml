@@ -67,4 +67,4 @@ jobs:
             -n default \
             --timeout=180s
 
-          kubectl get pods -n default -o wide
+          kubectl get pods -n default -o widecd C:\Users\balam\Downloads\cloud4green-main

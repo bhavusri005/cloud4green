@@ -1,0 +1,54 @@
+[1mdiff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml[m
+[1mindex 0ef4f7a..7738f0d 100644[m
+[1m--- a/.github/workflows/deploy.yml[m
+[1m+++ b/.github/workflows/deploy.yml[m
+[36m@@ -11,6 +11,7 @@[m [mpermissions:[m
+ [m
+ jobs:[m
+   build:[m
+[32m+[m[32m    name: Build and Push Docker Image[m
+     runs-on: ubuntu-latest[m
+ [m
+     steps:[m
+[36m@@ -32,4 +33,38 @@[m [mjobs:[m
+         with:[m
+           context: .[m
+           push: true[m
+[31m-          tags: ghcr.io/${{ github.repository }}:latest[m
+\ No newline at end of file[m
+[32m+[m[32m          tags: |[m
+[32m+[m[32m            ghcr.io/bhavusri005/cloud4green:latest[m
+[32m+[m[32m            ghcr.io/bhavusri005/cloud4green:${{ github.sha }}[m
+[32m+[m
+[32m+[m[32m  deploy:[m
+[32m+[m[32m    name: Deploy to Kubernetes[m
+[32m+[m[32m    needs: build[m
+[32m+[m[32m    runs-on: [self-hosted, Linux, X64][m
+[32m+[m
+[32m+[m[32m    steps:[m
+[32m+[m[32m      - name: Verify Kubernetes connection[m
+[32m+[m[32m        run: |[m
+[32m+[m[32m          kubectl config current-context[m
+[32m+[m[32m          kubectl get nodes[m
+[32m+[m
+[32m+[m[32m      - name: Configure rolling update[m
+[32m+[m[32m        run: |[m
+[32m+[m[32m          kubectl patch deployment cloud4green \[m
+[32m+[m[32m            -n default \[m
+[32m+[m[32m            --type=strategic \[m
+[32m+[m[32m            -p '{"spec":{"strategy":{"type":"RollingUpdate","rollingUpdate":{"maxSurge":1,"maxUnavailable":0}}}}'[m
+[32m+[m
+[32m+[m[32m      - name: Deploy new Docker image[m
+[32m+[m[32m        run: |[m
+[32m+[m[32m          kubectl set image deployment/cloud4green \[m
+[32m+[m[32m            cloud4green=ghcr.io/bhavusri005/cloud4green:${{ github.sha }} \[m
+[32m+[m[32m            -n default[m
+[32m+[m
+[32m+[m[32m      - name: Verify deployment[m
+[32m+[m[32m        run: |[m
+[32m+[m[32m          kubectl rollout status deployment/cloud4green \[m
+[32m+[m[32m            -n default \[m
+[32m+[m[32m            --timeout=180s[m
+[32m+[m
+[32m+[m[32m          kubectl get pods -n default -o wide[m
+\ No newline at end of file[m
