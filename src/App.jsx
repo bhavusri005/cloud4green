@@ -30,8 +30,7 @@ function App() {
             <div
               style={{
                 minHeight: "100vh",
-                background:
-                  "linear-gradient(135deg, #0B1120 0%, #171B3D 50%, #30205A 100%)",
+                background: "#EAF3FF",
               }}
             >
               <Home />
