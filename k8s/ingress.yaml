@@ -5,7 +5,8 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - http:
+    - host: cloud4green.com
+      http:
         paths:
           - path: /
             pathType: Prefix
