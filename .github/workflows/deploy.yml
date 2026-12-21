@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: cloud4green-production
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -43,23 +48,22 @@ jobs:
     runs-on: [self-hosted, Linux, X64]
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Verify Kubernetes connection
         run: |
           kubectl config current-context
           kubectl get nodes
 
-      - name: Configure rolling update
+      - name: Apply Kubernetes manifests
         run: |
-          kubectl patch deployment cloud4green \
-            -n default \
-            --type=strategic \
-            -p '{"spec":{"strategy":{"type":"RollingUpdate","rollingUpdate":{"maxSurge":1,"maxUnavailable":0}}}}'
-
-      - name: Deploy new Docker image
-        run: |
-          kubectl set image deployment/cloud4green \
+          kubectl apply -n default -f k8s/service.yaml
+          kubectl apply -n default -f k8s/ingress.yaml
+          kubectl apply -n default -f k8s/hpa.yaml
+          kubectl set image --local -f k8s/deployment.yaml \
             cloud4green=ghcr.io/bhavusri005/cloud4green:${{ github.sha }} \
-            -n default
+            -o yaml | kubectl apply -n default -f -
 
       - name: Verify deployment
         run: |
