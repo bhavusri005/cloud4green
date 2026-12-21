@@ -66,5 +66,7 @@ jobs:
           kubectl rollout status deployment/cloud4green \
             -n default \
             --timeout=180s
+          kubectl get pods -n default -l app=cloud4green -o wide
 
-          kubectl get pods -n default -o widecd C:\Users\balam\Downloads\cloud4green-main
+          kubectl get deployment cloud4green -n default
+          
