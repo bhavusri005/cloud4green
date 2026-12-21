@@ -46,6 +46,7 @@ const HeroMark = () => (
 const HeroDisplay = () => {
   return (
     <div className="hero-block">
+      <p className="home-hero__eyebrow">Cloud4Green Labs / Learn by building</p>
       {/* Lowercase in the markup, uppercased in CSS — so the copy stays
           readable here and a future change of mind about case is one line. */}
       {/* Each line is two boxes, not one. The outer `.hero-line` is the mask —
@@ -59,7 +60,7 @@ const HeroDisplay = () => {
         <span className="hero-line hero-line--1">
           <span className="hero-line__inner">
             <HeroMark />
-            Hands-on labs
+            Cloud skills
           </span>
         </span>
         {/* The tail is its own box so the sub-lg break can be stated rather
@@ -67,21 +68,36 @@ const HeroDisplay = () => {
             goes back to being an ordinary inline run and line 2 is one line. */}
         <span className="hero-line hero-line--2">
           <span className="hero-line__inner">
-            for enterprise{" "}
+            built for{" "}
             <span className="hero-tail">
-              learning<span className="hero-stop">.</span>
+              what&apos;s next<span className="hero-stop">.</span>
             </span>
           </span>
         </span>
       </h1>
 
+      <p className="home-hero__lede">
+        Real cloud, AI, and security labs that turn learning into skills your
+        teams can use from day one.
+      </p>
+
       <div className="hero-cta">
-        <Button variant="ink" arrow render={<Link to="/contact" />}>
-          Book a demo
+        <Button
+          variant="default"
+          arrow
+          className="home-hero__primary"
+          render={<Link to="/products/enterprise-labs" />}
+        >
+          Explore hands-on labs
         </Button>
 
-        <Button variant="paper" arrow render={<a href={CATALOGUE.href} download={CATALOGUE.filename} />}>
-          Download brochure
+        <Button
+          variant="paper"
+          arrow
+          className="home-hero__secondary"
+          render={<a href={CATALOGUE.href} download={CATALOGUE.filename} />}
+        >
+          Download catalogue
         </Button>
       </div>
     </div>

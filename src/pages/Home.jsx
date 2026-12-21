@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import "@/styles/home-refresh.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 // import Container from "@/components/layout/Container";
@@ -68,7 +69,7 @@ export default function Home() {
   }, [mountBelowFold]);
 
   return (
-    <>
+    <div className="home-refresh">
       <Preloader
         onReveal={handleReveal}
         onComplete={handleComplete}
@@ -90,6 +91,6 @@ export default function Home() {
           <Footer />
         </>
       )}
-    </>
+    </div>
   );
 }

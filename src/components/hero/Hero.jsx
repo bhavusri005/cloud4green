@@ -244,7 +244,7 @@ const Hero = ({ revealed = true }) => {
   const [gated] = useState(() => !revealed);
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="home-hero relative overflow-hidden">
       {/* Subtle background grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {/* Vertical lines */}
@@ -312,7 +312,11 @@ const Hero = ({ revealed = true }) => {
             WorldMap sets aria-hidden on its own svg. */}
         <div className="hero-field">
           <div className="hero-map">
-            <WorldMap />
+            <WorldMap
+              highlight="#b5ff5a"
+              sparkleColor="#edffd4"
+              sparkleHalo="rgba(181, 255, 90, 0.48)"
+            />
             <HeroMapStats />
           </div>
 
