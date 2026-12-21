@@ -65,12 +65,12 @@ jobs:
             cloud4green=ghcr.io/bhavusri005/cloud4green:${{ github.sha }} \
             -o yaml | kubectl apply -n default -f -
 
-      - name: Verify deployment
-        run: |
-          kubectl rollout status deployment/cloud4green \
-            -n default \
-            --timeout=180s
-          kubectl get pods -n default -l app=cloud4green -o wide
+      - name: Wait for deployment rollout
+        run: kubectl rollout status deployment/cloud4green --namespace default --timeout=180s
 
-          kubectl get deployment cloud4green -n default
+      - name: Verify running pods
+        run: kubectl get pods --namespace default --selector=app=cloud4green --output=wide
+
+      - name: Verify deployment
+        run: kubectl get deployment cloud4green --namespace default
           
